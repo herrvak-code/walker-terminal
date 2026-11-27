@@ -642,7 +642,7 @@ button.tb-at{cursor:pointer}button.tb-at:hover{border-color:var(--pizarra-borde)
 // Si GitHub Pages o el navegador sirven una versión vieja de esta página,
 // version.json (que nunca se guarda en caché) lo delata y se recarga con
 // una dirección nueva. El generador pone la huella al publicar.
-const VERSION_WEB = '347138385c6f';
+const VERSION_WEB = '9615b3080daa';
 fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
   if (v && v.web && v.web !== VERSION_WEB && !location.search.includes(v.web)) {
     location.replace(location.pathname + '?v=' + v.web + location.hash);
@@ -775,7 +775,7 @@ function todas() {
   datos.watchlist.forEach(x => lista.push({ x, origen: 'Watchlist', ruta: '#/watchlist' }));
   return lista;
 }
-function ndocs(x) { return x.tesis.length + (x.complementos || []).length + x.trimestres.reduce((n, t) => n + t.docs.length, 0); }
+function ndocs(x) { return x.tesis.length + (x.ficha_empresa ? 1 : 0) + (x.complementos || []).length + x.trimestres.reduce((n, t) => n + t.docs.length, 0); }
 function ultimo(x) {
   const t = x.trimestres[0];
   if (!t) return 'sin seguimientos todavía';
@@ -984,6 +984,7 @@ function empresa(id) {
         <p class="entradilla" style="margin-top:6px">${esc(x.descripcion)}</p>
         ${x.titular ? `<p class="titular-tesis" style="font-size:21px;margin-top:12px">«${esc(x.titular)}»${x.subtitular ? ' ' + esc(x.subtitular) : ''}</p>` : ''}
         <div class="botones" style="margin-top:18px">${boton(x.tesis[0].f, 'Tesis vigente · ' + x.tesis[0].fecha + ' (PDF)')}
+          ${x.ficha_empresa ? boton(x.ficha_empresa.f, 'Ficha de empresa · ' + x.ficha_empresa.fecha + ' (PDF)', 'boton--suave') : ''}
           ${x.repaso ? `<a class="boton boton--suave" href="#/repaso/${encodeURIComponent(x.id)}">Repaso de la tesis</a>` : ''}
           ${industriasDe(x).map(i => `<a class="boton boton--suave" href="#/industrias/${encodeURIComponent(i.id)}" title="${esc(i.nombre)}">Informe de su sector</a>`).join('')}</div></div>
     </div>
@@ -1757,6 +1758,7 @@ function repasoEmpresa(id) {
     <div class="rp-sec">${++sec} · Valoración viva</div>${viva}
     </div>
     <div class="botones" style="margin-top:16px">${boton(x.tesis[0].f, 'Tesis vigente (PDF)', 'boton--suave boton--peq')}
+      ${x.ficha_empresa ? boton(x.ficha_empresa.f, 'Ficha de empresa · ' + x.ficha_empresa.fecha + ' (PDF)', 'boton--suave boton--peq') : ''}
       <a class="boton boton--suave boton--peq" href="#/empresa/${encodeURIComponent(x.id)}">Todos los documentos</a></div></div>`;
 }
 
