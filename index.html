@@ -642,7 +642,7 @@ button.tb-at{cursor:pointer}button.tb-at:hover{border-color:var(--pizarra-borde)
 // Si GitHub Pages o el navegador sirven una versión vieja de esta página,
 // version.json (que nunca se guarda en caché) lo delata y se recarga con
 // una dirección nueva. El generador pone la huella al publicar.
-const VERSION_WEB = '9615b3080daa';
+const VERSION_WEB = '0f0fa476c7c3';
 fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
   if (v && v.web && v.web !== VERSION_WEB && !location.search.includes(v.web)) {
     location.replace(location.pathname + '?v=' + v.web + location.hash);
@@ -908,9 +908,10 @@ function motivoPendiente(x) {
   return x.valoracion ? 'en revisión' : 'sin valoración publicada';
 }
 // Horizonte de la rentabilidad (redacción de la sesión del calendario de la TIR, 06/11/2026):
-// Quality vende al publicarse las cuentas de 2030. En las demás se deduce de horizonte_anos:
-// «a cinco años» solo si todas las valoraciones con rentabilidad tienen cinco años.
-const HORIZONTE = { qgv: ['hasta la publicación de las cuentas de 2030', 'hasta 2031'] };
+// Quality vende al publicarse las cuentas del último ejercicio de cada modelo: 2030 en casi todas,
+// 2031 en Adobe desde su revisión del 10/12/2026 (Jose, 10/12/2026: «cambia el texto del horizonte de Quality»).
+// En las demás se deduce de horizonte_anos: «a cinco años» solo si todas las valoraciones con rentabilidad tienen cinco años.
+const HORIZONTE = { qgv: ['hasta la publicación de las cuentas del último año de cada modelo (2030 o 2031)', 'hasta 2030-2031'] };
 function horizonte(id) {
   if (HORIZONTE[id]) return HORIZONTE[id];
   const e = datos.estrategias.find(x => x.id === id);
